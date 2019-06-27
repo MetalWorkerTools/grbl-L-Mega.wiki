@@ -1,5 +1,5 @@
 GRBL doesn't support threading at the moment. There are some implementations that support threading by using a stepper for driving the spindle [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) and https://www.grblgru.com/. This works very well but it takes some effort to implement.
-There is a GRBL-Mega fork [fschill grbl-Megaspindle sync](https://github.com/fschill/grbl-Mega/tree/spindle_sync) that has implemented threading by using an index pulse.
+There is a GRBL-Mega fork [fschill grbl-Mega spindle sync](https://github.com/fschill/grbl-Mega/tree/spindle_sync) that has implemented threading by using an index pulse.
 I am going to adapt this version to do threading:
 * using an index pulse to start the thread
 * using encoder pulses to compensate for spindle speed changes (can be the index pulse)
