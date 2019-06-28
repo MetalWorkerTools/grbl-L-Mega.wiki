@@ -11,11 +11,11 @@ To test it, I will implement it in my current [CNCL](https://www.microsoft.com/s
 The target to get it done in the [GRBL-L-Mega](https://github.com/HuubBuis/grbl-L-Mega) version is September 2019, and October 2019 for the [GRBL-L](https://github.com/HuubBuis/grbl-L) version.  
 
 ## Threading concept 
-Threading will be implemented by a combination of G04 (Dwell) and G95 (Feed per revolution). This is all you need, even a multi start thread can be done, by just shifting the start position.
+Threading will be implemented by a combination of G04 (Dwell) and G95 (Feed per revolution). This is all you need, even a multi start thread can be done, by just shifting the start position.  
 Every threading pass has to start at the same spindle position. This is done by waiting for an index pulse. The index pulse is detected at a high to low transition of the port.  
 To start threading, the spindle speed has be know. The spindle speed is calculated at every synchronization pulse. Threading will start after receive of the second index pulse. This guarantees the receive of at least 2 synchronization  pulses.  
-At every synchronization pulse, the current Z-position and elapsed time is saved. The synchronization pulse counter is increased, the spindle speed is calculated, the target Z-position on the next synchronization pulse is calculated and the Z-axis speed needed to reach this position at the next synchronization pulse is calculated. Then the Z-axis speed is adjusted. Some values are saved for reporting.
-To be able the check (during development) the accuracy of a threading pass, i will report (push message) at every index pulse, the pulse count, Z-axis position and the difference to the target position. 
+At every synchronization pulse, the current Z-position and elapsed time is saved. The synchronization pulse counter is increased, the spindle speed is calculated, the target Z-position on the next synchronization pulse is calculated and the Z-axis speed needed to reach this position at the next synchronization pulse is calculated. Then the Z-axis speed is adjusted. Some values are saved for reporting.  
+To be able the check (during development) the accuracy of a threading pass, i will report (push message) at every index pulse, the pulse count, Z-axis position and the difference to the target position.  
 
 will be continued
 
