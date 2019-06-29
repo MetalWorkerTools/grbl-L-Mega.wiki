@@ -12,14 +12,15 @@ The target to get it done in the [GRBL-L-Mega](https://github.com/HuubBuis/grbl-
 
 ## Threading concept 
 Threading will be implemented by a combination of G04 (Dwell) and G95 (Feed per revolution). This is all you need, even a multi start thread can be done, by just shifting the start position.  
-Every threading pass has to start at the same spindle position. This is done by waiting for an index pulse. The index pulse is detected at a high to low transition of the port.  
-To start threading, the spindle speed has be know. The spindle speed is calculated at every synchronization pulse. Threading will start after receive of the second index pulse. This guarantees the receive of at least 2 synchronization  pulses.  
-At every synchronization pulse, the current Z-position and elapsed time is saved. The synchronization pulse counter is increased, the spindle speed is calculated, the target Z-position on the next synchronization pulse is calculated and the Z-axis speed needed to reach this position at the next synchronization pulse is calculated. Then the Z-axis speed is adjusted. Some values are saved for reporting.  
-To be able the check (during development) the accuracy of a threading pass, i will report (push message) at every index pulse, the pulse count, Z-axis position and the difference to the target position.  
-
-will be continued
-
-
+Every threading pass has to start at the same spindle position. This is done by waiting for an **index **pulse (there is only one index pulse per revolution).   
+Starting at right speed, limits the Z-axis travel, to get in sync. Therefor threading will start after the receive of 3 **index **pulses. This guarantees the receive of at least 2 **speed (synchronization)  **pulses, enough for calculating the starting speed.  
+For threading, the Z-axis has to be synchronized with the spindle during the whole threading pass. This is done by measuring the spindle speed at every synchronization pulse. The Z-axis speed is then adjusted to get the Z-axis at the right position (in sync) at the next synchronization pulse.  
+To be able the check (during development) the accuracy of a threading pass, i will report (push message) at every index pulse: the pulse count, Z-axis position and the difference to the target position.  You can then use the built-in Arduino terminal to check the accuracy of your threading setup.  
+## will be continued
+### Threading input signals:
+This threading concept is based on a spindle index pulse to start threading and synchronization pulses for keeping the Z-axis in sync with the spindle. To monitor these pins, 2 input pins are needed.
+On the Arduino GRBL controller there are 2 input pins normally not used on a lathe, the Probe and Y-Limit pin. On GRBL, the limit pins are also used for referencing. The probe pin will by used for the synchronization pulses and the Y-limit pin will be used for the index pulse. This makes it possible (future development) to use the Y-axis for driving a tool changer. The Y-axis limit pin can then be used for setting the tool changer to a know position.  
+To prevent the spindle synchronisation pulses triggering a limit alarm, **limit alarms for the y-axis will be disabled**.
 
 
 
