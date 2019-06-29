@@ -18,7 +18,7 @@ For threading, the Z-axis has to be synchronized with the spindle during the who
 To be able the check (during development) the accuracy of a threading pass, i will report (push message) at every index pulse: the pulse count, Z-axis position and the difference to the target position.  You can then use the built-in Arduino terminal to check the accuracy of your threading setup.  
 ## Threading input signals:
 This threading concept is based on a spindle **index** pulse to start threading and **synchronization** pulses for keeping the Z-axis in sync with the spindle. To monitor these pins, 2 input pins are needed.
-On the Arduino GRBL controller there are 2 input pins normally not used on a lathe, the Probe and Y-Limit pin. By using these pins, existing shields can be used  
+On the Arduino GRBL controller there are 2 input pins normally not used on a lathe, the Probe and Y-Limit pin. By using these pins, existing shields can be used.  
 On GRBL, the limit pins are also used for referencing. The probe pin will by used for the **synchronization** pulses and the Y-limit pin will be used for the **index** pulse. This makes it possible (future development) to use the Y-axis for directing a stepper controlled tool changer to a know position.  
 To prevent the spindle synchronization pulses triggering a **limit** alarm, **the y-axis limit alarm will be disabled**.
 
