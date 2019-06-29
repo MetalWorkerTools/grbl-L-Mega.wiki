@@ -16,11 +16,12 @@ Every threading pass has to start at the same spindle position. This is done by 
 Starting at right speed, limits the Z-axis travel, to get in sync. Therefor threading will start after the receive of 3 **index **pulses. This guarantees the receive of at least 2 **speed (synchronization)  **pulses, enough for calculating the starting speed.  
 For threading, the Z-axis has to be synchronized with the spindle during the whole threading pass. This is done by measuring the spindle speed at every synchronization pulse. The Z-axis speed is then adjusted to get the Z-axis at the right position (in sync) at the next synchronization pulse.  
 To be able the check (during development) the accuracy of a threading pass, i will report (push message) at every index pulse: the pulse count, Z-axis position and the difference to the target position.  You can then use the built-in Arduino terminal to check the accuracy of your threading setup.  
-## will be continued
 ### Threading input signals:
 This threading concept is based on a spindle index pulse to start threading and synchronization pulses for keeping the Z-axis in sync with the spindle. To monitor these pins, 2 input pins are needed.
-On the Arduino GRBL controller there are 2 input pins normally not used on a lathe, the Probe and Y-Limit pin. On GRBL, the limit pins are also used for referencing. The probe pin will by used for the synchronization pulses and the Y-limit pin will be used for the index pulse. This makes it possible (future development) to use the Y-axis for driving a tool changer. The Y-axis limit pin can then be used for setting the tool changer to a know position.  
-To prevent the spindle synchronisation pulses triggering a limit alarm, **limit alarms for the y-axis will be disabled**.
+On the Arduino GRBL controller there are 2 input pins normally not used on a lathe, the Probe and Y-Limit pin. On GRBL, the limit pins are also used for referencing. The probe pin will by used for the synchronization pulses and the Y-limit pin will be used for the index pulse. This makes it possible (future development) to use the Y-axis for driving a tool changer. The Y-axis limit pin can then be used for setting the (stepper controlled) tool changer to a know position.  
+To prevent the spindle synchronization pulses triggering a limit alarm, **the y-axis limit alarm will be disabled**.
+
+## will be continued
 
 
 
