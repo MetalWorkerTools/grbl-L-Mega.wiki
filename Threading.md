@@ -21,6 +21,23 @@ This threading concept is based on a spindle **index** pulse to start threading 
 On the Arduino GRBL controller there are 2 input pins normally not used on a lathe, the Probe and Y-Limit pin. By using these pins, existing shields can be used.  
 The probe pin will by used for the **synchronization** pulses and the Y-limit pin will be used for the **index** pulse. This makes it possible (future development) to use the Y-axis for directing a stepper controlled tool changer to a know position.  
 On GRBL, the limit pins are also used for referencing. To prevent the spindle index pulse triggering a **limit** alarm, **the y-axis limit alarm will be disabled**.
+## Progress
+The following has to be done (not completed list)
+* Done 2019-06-30 Disable the Y-axis limit alarm
+* Done 2019-06-01 Increase a synchronization pulse counter at every synchronization pulse
+* Calculate the spindle speed at every synchronization pulse
+* Report the synchronization state at every synchronization pulse (depending on report settings)
+* Calculate the requested Z-axis position at the next synchronization pulse
+* Calculate the Z-axis speed needed to reach this position in time
+* Add G95 command to the Gcode interpreter and set GRBL in Feed per Revolution mode
+* Change G04 for waiting for a spindle index pulse or add (new) G04.1 Gcode
+* Adjust the Z-axis speed to run at the calculated speed
+* Change report settings for reporting the synchronization state
+* Add configuration setting for synchronization pulses per revolution
+
+When this is done and tested, make a version that runs on Arduino Uno hardware
+* Strip all GRBL-L code not needed on a lathe
+* Add threading to GRBL-L
 
 **will be continued**
 
