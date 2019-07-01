@@ -24,7 +24,7 @@ On GRBL, the limit pins are also used for referencing. To prevent the spindle in
 ## Progress
 The following has to be done (not completed list)
 * Done 2019-06-30 Disable the Y-axis limit alarm
-* Done 2019-06-01 Increase a synchronization pulse counter at every synchronization pulse
+* Done 2019-07-01 Increase a synchronization pulse counter at every synchronization pulse
 * Calculate the spindle speed at every synchronization pulse
 * Report the synchronization state at every synchronization pulse (depending on report settings)
 * Calculate the requested Z-axis position at the next synchronization pulse
