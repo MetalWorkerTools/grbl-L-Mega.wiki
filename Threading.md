@@ -13,7 +13,7 @@ The target to get it done in the [GRBL-L-Mega](https://github.com/HuubBuis/grbl-
 ## Threading concept: 
 Threading will be implemented by a combination of G04 (Dwell) and G95 (Feed per revolution). This is all you need, even a multi start thread can be done, by just shifting the start position.  
 Every threading pass has to start at the same spindle position. This is done by waiting for an index pulse (there is only one index pulse per revolution).   
-Starting at right speed, limits the Z-axis travel, to get in sync. Therefor threading will start after the receive of 3 index pulses. This guarantees the receive of at least 2 speed (synchronization) pulses, enough for calculating the starting speed.  
+Starting at the right speed, limits the Z-axis travel to get in sync. Therefor threading will start after the receive of 3 index pulses. This guarantees the receive of at least 2 speed (synchronization) pulses, enough for calculating the starting speed.  
 For threading, the Z-axis has to be synchronized with the spindle during the whole threading pass. This is done by measuring the spindle speed at every synchronization pulse. The Z-axis speed is then adjusted to get the Z-axis at the right position (in sync) at the next synchronization pulse.  
 To be able to check (for testing) the accuracy of a threading pass, i will report (push message) at every index pulse: the pulse count, Z-axis position and the difference to the target position. You can then use the built-in Arduino terminal to check the accuracy of your threading setup.  
 ## Threading input signals:
