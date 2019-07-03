@@ -27,13 +27,14 @@ The following has to be done (not completed list)
 * Done 2019-07-01 Increase a synchronization and index pulse counter at every synchronization / index pulse
 * Done 2019-07-01 report the synchronization and index pulse counter at every index pulse
 * Done 2019-07-02 Calculate the spindle speed at every synchronization pulse
-* Report the synchronization state at every synchronization pulse (depending on report settings)
+* Done 2019-07-03 Change report settings for reporting the synchronization state and calculated RPM
+* Done 2019-07-03 Report the calculated spindle speed on real time status update (depending on report settings)
+* Done 2019-07-03 Report the synchronization state at every synchronization pulse (depending on report settings)
 * Calculate the requested Z-axis position at the next synchronization pulse
 * Calculate the Z-axis speed needed to reach this position in time
 * Add G95 command to the Gcode interpreter and set GRBL in Feed per Revolution mode
 * Change G04 for waiting for a spindle index pulse or add (new) G04.1 Gcode
 * Adjust the Z-axis speed to run at the calculated speed
-* Change report settings for reporting the synchronization state
 * Add configuration setting for synchronization pulses per revolution
 
 When this is done and tested, make a version that runs on Arduino Uno hardware
