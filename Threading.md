@@ -32,6 +32,7 @@ The following has to be done (not completed list)
 * Done 2019-07-03 Report the synchronization state at every synchronization pulse (depending on report settings)
 * Done 2019-07-05 Made small arduino program to emulate a spindle having 4 sync pulses and 1 index pulse (tools folder)
 * Done 2019-07-07 Made the serial port selectable in config.h to allow flashing and IP communication without changing switches or wiring
+* Done 2019-07-10 Mounted a sync pulse sensor (NJK-5002C) and glued a magnet on the spindle 
 * Calculate the requested Z-axis position at the next synchronization pulse
 * Calculate the Z-axis speed needed to reach this position in time
 * Add G95 command to the Gcode interpreter and set GRBL in Feed per Revolution mode
