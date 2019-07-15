@@ -11,9 +11,9 @@ To test it, I will implement it in my current [CNCL](https://www.microsoft.com/s
 The target to get it done in the [GRBL-L-Mega](https://github.com/HuubBuis/grbl-L-Mega) version is September 2019, and October 2019 for the [GRBL-L](https://github.com/HuubBuis/grbl-L) version.  
 
 ## Threading concept: 
-Threading will be implemented by a combination of G04 (Dwell) and G95 (Feed per revolution). This is all you need, even a multi start thread can be done, by just shifting the start position.  
+Threading will be implemented by a G33 (Feed per revolution) Gcode. This is all you need, even a multi start thread can be done, by just shifting the start position.  
 Every threading pass has to start at the same spindle position. This is done by waiting for an index pulse (there is only one index pulse per revolution).   
-Starting at the right speed, limits the Z-axis travel to get in sync. Therefor threading will start after the receive of 3 index pulses. This guarantees the receive of at least 2 speed (synchronization) pulses, enough for calculating the starting speed.  
+Starting at the right speed, limits the Z-axis travel to get in sync. Therefor threading will start after the receive of 3 index pulses. This guarantees the receive of at least 2 speed (synchronization) pulses, just enough for calculating the starting speed.  
 For threading, the Z-axis has to be synchronized with the spindle during the whole threading pass. This is done by measuring the spindle speed at every synchronization pulse. The Z-axis speed is then adjusted to get the Z-axis at the right position (in sync) at the next synchronization pulse.  
 To be able to check (for testing) the accuracy of a threading pass, i will report (push message) at every index pulse: the pulse count, Z-axis position and the difference to the target position. You can then use the built-in Arduino terminal to check the accuracy of your threading setup.  
 ## Threading input signals:
@@ -21,6 +21,7 @@ This threading concept is based on a spindle **index** pulse to start threading 
 On the Arduino GRBL controller there are 2 input pins normally not used on a lathe, the Probe and Y-Limit pin. By using these pins, existing shields can be used.  
 The probe pin will by used for the **synchronization** pulses and the Y-limit pin will be used for the **index** pulse. This makes it possible (future development) to use the Y-axis for directing a stepper controlled tool changer to a know position.  
 On GRBL, the limit pins are also used for referencing. To prevent the spindle index pulse triggering a **limit** alarm, **the y-axis limit alarm will be disabled**.
+By connecting the spindle index pulse to the sync input (probe) threading can be done by just using a spindle index pulse. 
 ## Progress
 The following has to be done (not completed list)
 * Done 2019-06-30 Disable the Y-axis limit alarm
@@ -33,10 +34,14 @@ The following has to be done (not completed list)
 * Done 2019-07-05 Made small arduino program to emulate a spindle having 4 sync pulses and 1 index pulse (tools folder)
 * Done 2019-07-07 Made the serial port selectable in config.h to allow flashing and IP communication without changing switches or wiring
 * Done 2019-07-10 Mounted a sync pulse sensor (NJK-5002C) and glued a magnet on the spindle 
-* Add a Dwell Gcode (G04.1) for waiting for a spindle index pulse
+* Done 2019-07-14 Added a G33 Gcode (copy of G1).
+* Done 2019-07-15 Added waiting for 3 spindle index pulses before starting G33
+* Add K value to the G33 Gcode and report if it's missing
+* Report if an F value (feed rate) is given to the G33 Gcode and report it as an error 
+* Start by using the current spindle speed as starting speed
+* Adjust the Z-axis speed to keep in sync with the spindle speed during the G33 pass
 * Calculate the requested Z-axis position at the next synchronization pulse
 * Calculate the Z-axis speed needed to reach this position in time
-* Add G95 command to the Gcode interpreter and set GRBL in Feed per Revolution mode
 * Adjust the Z-axis speed to run at the calculated speed
 * Add configuration setting for synchronization pulses per revolution
 
