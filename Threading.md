@@ -6,12 +6,12 @@ There is a GRBL-Mega fork [fschill grbl-Mega spindle sync](https://github.com/fs
 * making use of the current GRBL input pins so existing GRBL shields can be used
 * remove all code in GRBL that is not used on a lathe to squeeze this additional code in the very small GRBL code space so it can also be used on GRBL (compatible) controllers.  
 
-I will start developing for the [GRBL-L-Mega](https://github.com/HuubBuis/grbl-L-Mega) version because the Arduino Mega has room for additional Code. It will be tested on my small lathe that has a variable speed spindle motor (1.5 kW) and this speed drops under load and my mini lathe (0.5 kW variable speed DC motor). If it works OK, i will try to adapt it for the current [GRBL-L](https://github.com/HuubBuis/grbl-L) version.    
+I will start developing for the [GRBL-L-Mega](https://github.com/HuubBuis/grbl-L-Mega) version because the Arduino Mega has room for additional Code. It will be tested on my small lathe that has a variable speed spindle motor (1.5 kW) and this speed drops under load and my mini lathe (0.5 kW variable speed DC motor). If it works OK, i will try to adapt it for the current arduino uno [GRBL-L](https://github.com/HuubBuis/grbl-L) version.    
 To test it, I will implement it in my current [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) software so I can compare the results with the proven "Stepper driven spindle threading method" under the same conditions. 
 The target to get it done in the [GRBL-L-Mega](https://github.com/HuubBuis/grbl-L-Mega) version is September 2019, and October 2019 for the [GRBL-L](https://github.com/HuubBuis/grbl-L) version.  
 
 ## Threading concept: 
-Threading will be implemented by a G33 (Feed per revolution) Gcode. This is all you need, even a multi start thread can be done, by just shifting the start position.  
+Threading will be implemented by a G33 (Feed per revolution) Gcode. This Gcode is all you need, even a multi start thread can be done, by just shifting the start position.  
 Every threading pass has to start at the same spindle position. This is done by waiting for an index pulse (there is only one index pulse per revolution).   
 Starting at the right speed, limits the Z-axis travel to get in sync. Therefor threading will start after the receive of 3 index pulses. This guarantees the receive of at least 2 speed (synchronization) pulses, just enough for calculating the starting speed.  
 For threading, the Z-axis has to be synchronized with the spindle during the whole threading pass. This is done by measuring the spindle speed at every synchronization pulse. The Z-axis speed is then adjusted to get the Z-axis at the right position (in sync) at the next synchronization pulse.  
@@ -36,7 +36,7 @@ The following has to be done (not completed list)
 * Done 2019-07-10 Mounted a sync pulse sensor (NJK-5002C) and glued a magnet on the spindle 
 * Done 2019-07-14 Added a G33 Gcode (copy of G1).
 * Done 2019-07-15 Added waiting for 3 spindle index pulses before starting G33
-* Add K value to the G33 Gcode and report if it's missing
+* Done 2019-07-16 Add K value to the G33 Gcode and report if it's missing
 * Report if an F value (feed rate) is given to the G33 Gcode and report it as an error 
 * Start by using the current spindle speed as starting speed
 * Adjust the Z-axis speed to keep in sync with the spindle speed during the G33 pass
@@ -44,6 +44,10 @@ The following has to be done (not completed list)
 * Calculate the Z-axis speed needed to reach this position in time
 * Adjust the Z-axis speed to run at the calculated speed
 * Add configuration setting for synchronization pulses per revolution
+* implement a spindle sync threading task in the CNCL software
+* test spindle sync threading on the small and mini lathe
+* compare the results to the stepper driven spindle
+* cleanup the code
 
 When this is done and tested, make a version that runs on Arduino Uno hardware
 * Strip all GRBL-L code not needed on a lathe
