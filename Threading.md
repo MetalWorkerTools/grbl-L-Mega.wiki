@@ -37,7 +37,7 @@ The following has to be done (not completed list)
 * Done 2019-07-14 Added a G33 Gcode (copy of G1).
 * Done 2019-07-15 Added waiting for 3 spindle index pulses before starting G33
 * Done 2019-07-16 Add K value to the G33 Gcode and report if it's missing
-* Report if an F value (feed rate) is given to the G33 Gcode and report it as an error 
+* Done 2019-07-17 Report error if an F value (feed rate) is given in the G33 Gcode 
 * Start by using the current spindle speed as starting speed
 * Adjust the Z-axis speed to keep in sync with the spindle speed during the G33 pass
 * Calculate the requested Z-axis position at the next synchronization pulse
