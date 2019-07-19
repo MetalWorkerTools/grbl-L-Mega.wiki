@@ -38,7 +38,7 @@ The following has to be done (not completed list)
 * Done 2019-07-15 Added waiting for 3 spindle index pulses before starting G33
 * Done 2019-07-16 Add K value to the G33 Gcode and report if it's missing
 * Done 2019-07-17 Report error if an F value (feed rate) is given in the G33 Gcode 
-* Start by using the current spindle speed as starting speed
+* Done 2019-07-19 Start by using the current spindle speed as starting speed
 * Adjust the Z-axis speed to keep in sync with the spindle speed during the G33 pass
 * Calculate the requested Z-axis position at the next synchronization pulse
 * Calculate the Z-axis speed needed to reach this position in time
@@ -47,6 +47,7 @@ The following has to be done (not completed list)
 * implement a spindle sync threading task in the CNCL software
 * test spindle sync threading on the small and mini lathe
 * compare the results to the stepper driven spindle
+* optimize the code
 * cleanup the code
 
 When this is done and tested, make a version that runs on Arduino Uno hardware
