@@ -39,7 +39,7 @@ The following has to be done (not completed list)
 * Done 2019-07-16 Add K value to the G33 Gcode and report if it's missing
 * Done 2019-07-17 Report error if an F value (feed rate) is given in the G33 Gcode 
 * Done 2019-07-19 Start by using the current spindle speed as starting speed
-* Adjust the Z-axis speed to keep in sync with the spindle speed during the G33 pass
+* Done 2019-07-21 Adjust the Z-axis speed to keep in sync with the spindle speed during the G33 pass
 * Calculate the requested Z-axis position at the next synchronization pulse
 * Calculate the Z-axis speed needed to reach this position in time
 * Adjust the Z-axis speed to run at the calculated speed
@@ -49,6 +49,9 @@ The following has to be done (not completed list)
 * compare the results to the stepper driven spindle
 * optimize the code
 * cleanup the code
+* report the threading result in the UI
+* make a manual to explain how to use and explaining the limitations
+* make an explanation of the threading code
 
 When this is done and tested, make a version that runs on Arduino Uno hardware
 * Strip all GRBL-L code not needed on a lathe
