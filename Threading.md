@@ -55,6 +55,7 @@ The following has to be done (not completed list)
 * report the threading result in the UI
 * make a manual to explain how to use and explain the limitations
 * make an explanation of the threading code
+* publish the release
 
 When this is done and tested, make a version that runs on Arduino Uno hardware
 * Strip all GRBL-L code not needed on a lathe
