@@ -42,16 +42,18 @@ The following has to be done (not completed list)
 * Done 2019-07-19 Start by using the current spindle speed as starting speed
 * Done 2019-07-21 Adjust the Z-axis speed to keep in sync with the spindle speed during the G33 pass, no position synchronization yet.  
 * Done 2019-07-23 Calculate the requested Z-axis position at the next synchronization pulse
-* Calculate the Z-axis speed needed to reach this position in time
-* Adjust the Z-axis speed to run at the calculated speed
+* Done 2019-07-25 Calculate the Z-axis speed needed to reach this position in time
+* Done 2019-07-27 Adjust the Z-axis to this calculated speed during threading 
+* Add the synchronization error to the real time status report at every revolution during threading
 * Add configuration setting for synchronization pulses per revolution
+* Add configuration setting for reporting the synchronization error during threading
 * implement a spindle sync threading task in the CNCL software
 * test spindle sync threading on the small and mini lathe
 * compare the results to the stepper driven spindle
 * optimize the code
 * cleanup the code
 * report the threading result in the UI
-* make a manual to explain how to use and explaining the limitations
+* make a manual to explain how to use and explain the limitations
 * make an explanation of the threading code
 
 When this is done and tested, make a version that runs on Arduino Uno hardware
