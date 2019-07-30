@@ -46,7 +46,7 @@ The following has to be done (not completed list)
 * Done 2019-07-27 Adjust the Z-axis to this calculated speed during threading 
 * Done 2019-07-28 Add the synchronization error to the real time status report at every revolution during threading
 * Done 2019-07-29 Add configuration setting for synchronization pulses per revolution
-* Add configuration setting for reporting the synchronization error during threading
+* Done 2019-07-30 Add configuration setting for reporting the synchronization error during threading
 * implement a spindle sync threading task in the [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) software
 * test spindle sync threading on the small and mini lathe
 * compare the results to the stepper driven spindle
