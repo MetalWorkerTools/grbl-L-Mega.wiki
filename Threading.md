@@ -47,9 +47,12 @@ The following has to be done (not completed list)
 * Done 2019-07-28 Add the synchronization error to the real time status report at every revolution during threading
 * Done 2019-07-29 Add configuration setting for synchronization pulses per revolution
 * Done 2019-07-30 Add configuration setting for reporting the synchronization error during threading
-* implement a spindle sync threading task in the [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) software
-* test spindle sync threading on the small and mini lathe
+* Done 2019-08-10 implement a spindle sync threading task in the [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) software
+* test spindle sync threading on the small lathe
+* test spindle sync threading on the mini lathe
 * compare the results to the stepper driven spindle
+* Update the GRBL csv files
+* Update the GRBL cm files
 * optimize the code
 * cleanup the code
 * report the threading result in the UI
