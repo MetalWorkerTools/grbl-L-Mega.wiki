@@ -49,13 +49,13 @@ The following has to be done (not completed list)
 * Done 2019-07-30 Add configuration setting for reporting the synchronization error during threading
 * Done 2019-08-10 implement a spindle sync threading task in the [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) software
 * Done 2019-08-15 optimize the code
+* Done 2019-08-17 report the threading result in the UI
+* cleanup the code
 * Busy test spindle sync threading on the small lathe and all other turning operations. Until now, works very well 
 * test spindle sync threading on the mini lathe
 * compare the results to the stepper driven spindle
 * Update the GRBL csv files
 * Update the GRBL cm files
-* cleanup the code
-* report the threading result in the UI
 * make a manual to explain how to use and explain the limitations
 * make an explanation of the threading code
 * publish the release
