@@ -51,8 +51,7 @@ The following has to be done (not completed list)
 * Done 2019-08-15 optimize the code
 * Done 2019-08-17 report the threading result in the UI
 * Done cleanup the code
-* Merge current release with recently updated GRBL mega version
-* Busy test spindle sync threading on the small lathe and all other turning operations. Works very well 
+* Busy: test spindle sync threading on the small lathe and all other turning operations. Works very well 
 * test spindle sync threading on the mini lathe
 * compare the results to the stepper driven spindle
 * Update the GRBL csv files
