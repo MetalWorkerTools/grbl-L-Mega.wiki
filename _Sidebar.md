@@ -1,5 +1,5 @@
 # [**Home**](https://github.com/HuubBuis/grbl-L-Mega/wiki)
 # [**Compiler Options**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Changed-Compiler-options)
-# [**Threading**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading)
-# [**Threading how it's done**](https://github.com/HuubBuis/grbl-L-Mega/wiki/https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading-how-it's-done)
+# [**Threading development**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading)
+# [**Threading how it's done**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading-how-it-is-done)
 # [**Useful Links**](https://github.com/HuubBuis/grbl-L-Mega/wiki/UsefulLinks)
