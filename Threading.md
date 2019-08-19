@@ -12,11 +12,11 @@ The target to get it done in the [GRBL-L-Mega](https://github.com/HuubBuis/grbl-
 
 ## Threading concept: 
 Threading will be implemented by a G33 (Feed per revolution) Gcode. This Gcode is all you need, even a multi start thread can be done, by just shifting the start position.  
-You do need a spindle index pulse, but synchronization pulses are optional. 
+You do need a spindle index pulse, but synchronization pulses are optional.  
 Every threading pass has to start at the same spindle position. This is done by waiting for an index pulse (there is only one index pulse per revolution).   
 Starting at the right speed, limits the Z-axis travel to get in sync. Therefor threading will start after the receive of 3 index pulses. This guarantees the receive of at least 2 speed (synchronization) pulses, just enough for calculating the starting speed.  
-For threading, the Z-axis has to be synchronized with the spindle during the whole threading pass. This is done by measuring the spindle speed at every synchronization pulse. The Z-axis speed and Z-axis target position is then adjusted to get the Z-axis at the right position (in sync) at the next synchronization pulse.  
-To be able to check (for testing) the accuracy of a threading pass, i will report (push message) at every index pulse: the pulse count, Z-axis position and the difference to the target position. You can then use the built-in Arduino terminal to check the accuracy of your threading setup.  
+For threading, the Z-axis has to be synchronized with the spindle during the whole threading pass. This is done by measuring the spindle speed at every synchronization pulse. The Z-axis speed and Z-axis target position are then adjusted to get the Z-axis at the right position (in sync) at the next synchronization pulse.  
+To be able to check (for testing) the accuracy of a threading pass, i will optionally report (push message) at every index pulse the synchronization error (difference to the target position). You can then use the built-in Arduino terminal to check the accuracy of your threading setup. The synchronization error can optionally be reported in the real time status. 
 ## Threading input signals:
 This threading concept is based on a spindle **index** pulse to start threading and **synchronization** pulses for keeping the Z-axis in sync with the spindle. To monitor these pins, 2 input pins are needed.
 On the Arduino GRBL controller there are 2 input pins normally not used on a lathe, the Probe and Y-Limit pin. By using these pins, existing shields can be used.  
@@ -48,21 +48,22 @@ The following has to be done (not completed list)
 * Done 2019-07-29 Add configuration setting for synchronization pulses per revolution
 * Done 2019-07-30 Add configuration setting for reporting the synchronization error during threading
 * Done 2019-08-10 implement a spindle sync threading task in the [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) software
-* Done 2019-08-15 optimize the code
-* Done 2019-08-17 report the threading result in the UI
-* Done cleanup the code
-* Busy: test spindle sync threading on the small lathe and all other turning operations. Works very well 
+* **Busy:** test spindle sync threading on the small lathe and all other turning operations. Works very well 
 * test spindle sync threading on the mini lathe
-* compare the results to the stepper driven spindle
-* Update the GRBL csv files
+* Done 2019-08-15 optimize the code
+* Done 2019-08-16 cleanup the code
+* Done 2019-08-17 report the threading result in the [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) UI
+* Done 2019-08-19 Update the GRBL csv files
 * Update the GRBL cm files
+* compare the results to the stepper driven spindle
 * make a manual to explain how to use and explain the limitations
 * make an explanation of the threading code
-* publish the release
+* publish the new [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) release
+* publish the GRBL-L-Mega release
 
 When this is done and tested, make a version that runs on Arduino Uno hardware
-* Strip all GRBL-L code not needed on a lathe
-* Add threading to GRBL-L
+* Strip all [GRBL-L](https://github.com/HuubBuis/grbl-L) code not needed on a lathe
+* Add threading to [GRBL-L](https://github.com/HuubBuis/grbl-L)
 
 **will be continued**
 
