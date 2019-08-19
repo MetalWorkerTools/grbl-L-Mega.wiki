@@ -1,3 +1,17 @@
+## What you need:
+Threading needs a spindle index pulse to start at the same spindle position every threading pass. A magnet on the spindle and a magnetic sensor, basically is all you need. Make a holder for the sensor and mount the sensor on the bed by using 3 magnets and you can start threading. 
+To compensate for spindle speed changes, you can add synchronization pulse. A second sensor and 4 magnets will do. Place the magnet for the index pulse is such way that the index pulse false between two synchronization pulses. 
+## What sensor should you use:
+an inductive sensor like the NJK-5002C (5 Volt version) will do. If you are using limit switches, use the same type (NO or NC) sensor.
+## How to connect:
+* Connect the index pulse to the Y-limit pin.
+* Connect the synchronization pulse to the Probe pin.
+* If there are no synchronization pulses, the index pulse is used to synchronize and the probe pin should not be used.
+##Configuring GRBL
+* Enable hardware limits, set $21 to 1
+* For normally open sensors (NO) set $5 to 0
+* For normally closed sensors (NC) set $5 to 1 and connect the X-limit and Z-limit pin to GND if there are no limit switches connected to them.
+
 ## How it works:
 Threading is done by sending G33 commmands to the controller. When the controller receives a G33 command
 * it waits until the planner buffer is empty
