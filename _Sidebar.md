@@ -1,4 +1,5 @@
 # [**Home**](https://github.com/HuubBuis/grbl-L-Mega/wiki)
 # [**Compiler Options**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Changed-Compiler-options)
 # [**Threading**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading)
+# [**Threading how it's done**](https://github.com/HuubBuis/grbl-L-Mega/wiki/G33-spindle-synchronization-for-threading-description)
 # [**Useful Links**](https://github.com/HuubBuis/grbl-L-Mega/wiki/UsefulLinks)
