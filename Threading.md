@@ -54,10 +54,11 @@ The following has to be done (not completed list)
 * Done 2019-08-16 cleanup the code
 * Done 2019-08-17 report the threading result in the [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) UI
 * Done 2019-08-19 Update the GRBL csv files
+* Add check on hardware limits enabled when receiving a G33 command
 * Update the GRBL cm files
 * compare the results to the stepper driven spindle
-* make a manual to explain how to use and explain the limitations
-* make an explanation of the threading code
+* Explain how to use, how to setup and the limitations
+* make an explanation of the threading code for other developers
 * publish the new [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) release
 * publish the GRBL-L-Mega release
 
