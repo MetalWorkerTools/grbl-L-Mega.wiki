@@ -34,10 +34,11 @@ Threading can be done by sending a G33 code to the GRBL-L controller. The target
 * G91 G33 Z-5 K0.5  Moves the Z-axis -5 units at a pitch of 0.5 units per revolution
 * G91 G33 Z-5 X-1 K1  Moves the Z-axis -5 units **&** the X-axis -1 units at a pitch of 1 unit per revolution. The pitch is based on the Z-X travel length!  
 ## Error messages:
-There are 3 (2 new) error messages related to threading G33:
+There are 4 (3 new) error messages related to threading G33:
 * 18 No index pulse detected in the last 6 seconds.
 * 19 No synchronization pulse detected in the last 6 seconds.
-* 39 Invalid GCode when G33 is sent but the number of synchronization pulses is set to 0 or hardware limits are not enabled. 
+* 39 Invalid GCode when G33 is sent but the number of synchronization pulses is set to 0 ($40=0).
+* 40 Invalid GCode when G33 is sent but hardware limits are not enabled ($21=0)
 ## Limitations:
 * You can change the spindle speed before **&** after a threading pass, but **not during** a threading pass.
 * After a threading pass, you may turn the spindle in any direction
