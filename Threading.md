@@ -49,7 +49,6 @@ The following has to be done (not completed list)
 * Done 2019-07-30 Add configuration setting for reporting the synchronization error during threading
 * Done 2019-08-10 implement a spindle sync threading task in the [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) software
 * **Busy:** test spindle sync threading on the small lathe and all other turning operations. Works very well 
-* test spindle sync threading on the mini lathe
 * Done 2019-08-15 optimize the code
 * Done 2019-08-16 cleanup the code
 * Done 2019-08-17 report the threading result in the [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) UI
@@ -62,8 +61,9 @@ The following has to be done (not completed list)
 * publish the new [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) release
 * publish the [GRBL-L-Mega](https://github.com/HuubBuis/grbl-L-Mega) release
 * make an explanation of the threading code for other developers
+* test spindle sync threading on the mini lathe
 
-When this is done and tested, make a version that runs on Arduino Uno hardware
+When this is done, make a version that runs on Arduino Uno hardware
 * Strip all [GRBL-L](https://github.com/HuubBuis/grbl-L) code not needed on a lathe
 * Add threading to [GRBL-L](https://github.com/HuubBuis/grbl-L)
 
