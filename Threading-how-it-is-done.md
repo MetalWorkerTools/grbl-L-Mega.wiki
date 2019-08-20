@@ -14,12 +14,44 @@ If there are no synchronization pulses, the index pulse is used to synchronize a
 * Enable hardware limits (set $21 to 1)
 * For normally open sensors (NO) set $5 to 0
 * For normally closed sensors (NC) set $5 to 1 and connect the X-limit and Z-limit pin to GND, if there are no limit switches connected to them.
+## Command examples:
+Threading can be done by sending a G33 code to the GRBL-L controller. The target position and pitch (feed in units per revolution) have to be set. When $13 = 0, units are mm otherwise inches
+* G90 G33 Z-5 K1;   Moves the Z-axis to absolute position Z-5 and a pitch of 1 unit per revolution.
+* G91 G33 Z-5 K0.5; Moves the Z-axis -5 units at a pitch of 0.5 units per revolution
+* G91 G33 Z-5 X-1 K1;  Moves the Z-axis -5 units **&** the X-axis -1 units at a pitch of 1 unit per revolution. The pitch is based on the Z-X travel length!   
+**Full example**  
+G0 X1 Z0 ; go to start position  
+G0 X-0.5 ; go to cutting depth, clear of workpiece  
+G90 G33 Z-5 K1 ;  Threading pass at a pitch of 1 unit per revolution  
+G0X1 ; retract at end of move  
+Z0 ; end of pass 
+## Error messages:
+There are 4 (3 new) error messages related to threading G33:
+* 18 No index pulse detected in the last 6 seconds.
+* 19 No synchronization pulse detected in the last 6 seconds.
+* 39 Invalid GCode when G33 is sent but the number of synchronization pulses is set to 0 ($40=0).
+* 40 Invalid GCode when G33 is sent but hardware limits are not enabled ($21=0)
+## Limitations:
+* You cant start threading at the tip of the workpiece. The Z-axis needs time to accelerate. Depending on your settings, it may take 2 to 8 synchronization pulses to start.
+* Don't change the spindle speed **during** a threading pass.
+* Don't stop during a threading pass, but after the pass is done, you may stop and turn the spindle in any direction
+* Run at least at 0.1 RPM
+* Don't use high resolution encoders for synchronization because the Arduino Uno and Mega processors don't have enough processing power. The higher the encoder resolution, the slower the spindle has to run. In practice, I think the limit will be 8 pulses per revolution.
+* There is a limit on the spindle speed you can run. The actual limit depends on the number of sync pulses per revolution, 
+spindle speed drop during threading, max feed rate(s) Z (X), max acceleration(s) Z (X), Pitch size, etc.  
+## Threading accuracy:
+The threading accuracy is reported as push message and in the real time status report depending on settings. Monitor the threading accuracy to see how your lathe threading setup is doing.
+* Setup your spindle pulleys / gears for the highest torque.
+* Run the spindle at low speeds.
+* Take shallow cuts.
+* Use sharp cutting tools.  
+If all is working well, find the limits of your setup and make a note of the threading conditions, material and workpiece diameter for future use.
 ## How it works:
 Threading is done by sending G33 commands to the controller. When the controller receives a G33 command it:
-* waits until the planner buffer is empty so the lathe will stop.
-* waits for 3 index pulses.
-* waits for the next synchronization pulse.
-* executes the G33 command.
+* waits until the planner buffer is empty so **all moving will stop**.
+* waits for 3 index pulses and calculates the initial feed rate.
+* waits for a synchronization pulse.
+* adds the G33 command to the planner buffer.
 * waits until the G33 command is finished before adding commands to the planner.  
 To start at the same spindle position every threading pass, it needs an index pulse and a synchronization pulse. There can be only one index pulse per revolution.  
 To compensate for spindle speed changes:
@@ -28,31 +60,6 @@ To compensate for spindle speed changes:
 * the feed rate required to be at the right position at the next synchronization pulse is calculated.  
 * the feed rate is set to be at the right position at the next synchronization pulse.
 If there are no synchronization pulses, the index pulse is used to synchronize.  
-## Command examples:
-Threading can be done by sending a G33 code to the GRBL-L controller. The target position and pitch (feed in units per revolution) have to be set. When $13 = 0, units are mm otherwise inches
-* G90 G33 Z-5 K1   Moves the Z-axis to absolute position Z-5 and a pitch of 1 unit per revolution.
-* G91 G33 Z-5 K0.5  Moves the Z-axis -5 units at a pitch of 0.5 units per revolution
-* G91 G33 Z-5 X-1 K1  Moves the Z-axis -5 units **&** the X-axis -1 units at a pitch of 1 unit per revolution. The pitch is based on the Z-X travel length!  
-## Error messages:
-There are 4 (3 new) error messages related to threading G33:
-* 18 No index pulse detected in the last 6 seconds.
-* 19 No synchronization pulse detected in the last 6 seconds.
-* 39 Invalid GCode when G33 is sent but the number of synchronization pulses is set to 0 ($40=0).
-* 40 Invalid GCode when G33 is sent but hardware limits are not enabled ($21=0)
-## Limitations:
-* You can change the spindle speed before **&** after a threading pass, but **not during** a threading pass.
-* After a threading pass, you may turn the spindle in any direction
-* you can't stop during a threading pass
-* You must run at least at 0.1 RPM
-* You can't use high resolution encoders for synchronization because the Arduino Uno and Mega processors don't have enough processing speed. The higher the encoder resolution, the slower the spindle has to run. In practice I think the limit will be 8 pulses per revolution.
-* There is a limit on the spindle speed you can run. The actual limit depends on the number of sync pulses per revolution, spindle speed drop during threading, max feed rate(s) Z (X), max acceleration(s) Z (X), Pitch size, etc.  
-## Threading accuracy:
-The threading accuracy is reported as push message and in the real time status report depending on settings. Monitor the threading accuracy to see how your lathe threading setup is doing.
-* Setup your spindle pulleys / gears for the highest torque.
-* Run the spindle at low speeds.
-* Take shallow cuts.
-* Use sharp cutting tools.  
-If all is working well, find the limits of your setup and make a note of the threading conditions, material and workpiece diameter for future use.
  
 
  
