@@ -13,7 +13,10 @@ If there are no synchronization pulses, the index pulse is used to synchronize a
 * Set the number of synchronization pulses (set $40)
 * Enable hardware limits (set $21 to 1)
 * For normally open sensors (NO) set $5 to 0
-* For normally closed sensors (NC) set $5 to 1 and connect the X-limit and Z-limit pin to GND, if there are no limit switches connected to them.
+* For normally closed sensors (NC) set $5 to 1 and connect the X-limit and Z-limit pin to GND, if there are no limit switches connected to them.  
+* The actual (measured) spindle speed can be reported in the real time status report instead of the spindle speed set by GRBL, by setting bit 1 in the report option ($10) high (add 2).  
+* The spindle synchronization error can be reported in the real time status report (|SE x.xxx) by setting bit 2 in the report option ($10) high (add 4).
+* The spindle synchronization error can be reported as feedback message during threading at every index puls ([Se:x.xxx]) by setting bit 3 in the report option ($10) high (add 8).  
 ## Command examples:
 Threading can be done by sending a G33 code to the GRBL-L controller. The target position and pitch (feed in units per revolution) have to be set. When $13 = 0, units are mm otherwise inches
 * G90 G33 Z-5 K1;   Moves the Z-axis to absolute position Z-5 and a pitch of 1 unit per revolution.
