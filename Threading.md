@@ -55,13 +55,13 @@ The following has to be done (not completed list)
 * Done 2019-08-17 report the threading result in the [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) UI
 * Done 2019-08-19 Update the GRBL csv files
 * Done 2019-08-19 Explain how to use, how to setup and the limitations
-* Add check on hardware limits enabled when receiving a G33 command
+* Done 2019-08-20 Add check on hardware limits enabled when receiving a G33 command
 * Update the GRBL cm files
 * compare the results to the stepper driven spindle
 * Document the new Build options report
-* make an explanation of the threading code for other developers
 * publish the new [CNCL](https://www.microsoft.com/store/apps/9P42TB5T697H) release
-* publish the GRBL-L-Mega release
+* publish the [GRBL-L-Mega](https://github.com/HuubBuis/grbl-L-Mega) release
+* make an explanation of the threading code for other developers
 
 When this is done and tested, make a version that runs on Arduino Uno hardware
 * Strip all [GRBL-L](https://github.com/HuubBuis/grbl-L) code not needed on a lathe
