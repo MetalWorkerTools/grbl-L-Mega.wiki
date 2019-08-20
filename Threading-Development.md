@@ -14,7 +14,7 @@ The following has to be done:
 * Add the threading code
 * Test spindle sync threading on the mini lathe
 * Publish the release
-* make an explanation of the threading code for other developers
+* Make an explanation of the threading code for other developers
 
 **will be continued**
 
