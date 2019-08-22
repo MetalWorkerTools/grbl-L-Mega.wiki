@@ -16,10 +16,31 @@
 ## protocol.c
 ## system.c
 ## gcode.c
+G33 is added to the supported gcodes. G33 is treated like G1 except for addition error checking
 ## report.c
+* the real time report is changed to report the actual spindle speed when a bit is set in the configuration
+* the real time report is changed to report the spindle synchronization error when a bit is set in the configuration
+* a report for the spindle synchronization status message is added
 ## serial.c
+Defines are added for all 4 serial ports to use for grbl serial communication
 ## cpu.c
+Some defines are changed to allow setting the grbl serial communication port by a define in config.sys.
 ## limit.c
+Handles the receive of limit pins interrupt. When the number of synchronization pulses is larger than 0, interrupts on the Y limit are ignored and handled as index pulse during G33 motions.
 ## settings.c
+handles the loading and saving of GRBL configuration settings. The following settings are added:
+* number of synchronization pulse per revolution ($40)
+* report mask bit (1) for reporting the actual spindle speed in the real time status report
+* report mask bit (2) for reporting the synchronization error in the real time status report (|Se: x.xxx)
+* report mask bit (3) for reporting the synchronization error as status message at each index pulse [|Se: x.xxx]
 ## timekeeper.c
+* initializes the 4 us timer tics timer
+* handles the timer interrupt
+* calculates the time passed (4 us tics) since the last timer reset
 ## threading.c
+* initializes the threading on program start
+* resets the pulse counters and timers at each threading pass
+* calculates the time passed in 4 us tics since the last index pulse
+* calculates the time passed in 4 us tics since the last synchronization pulse
+* updates the planner feed rate when there a G33 planner blok is active
+* check if there is a G33 planner block active
