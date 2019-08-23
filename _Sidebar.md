@@ -3,5 +3,5 @@
 ## [**Threading setup and use**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading-setup-and-use)
 ## [**Threading development**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading-Development)
 ## [**Threading Code explanation**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading-Code-explanation)
-## [**Compiler Options**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Changed-Compiler-options)
+## [**Changed Compiler Options**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Changed-Compiler-options)
 ## [**Useful Links**](https://github.com/HuubBuis/grbl-L-Mega/wiki/UsefulLinks)
