@@ -14,7 +14,10 @@
 # Code changes
 ## planner.c
 ## protocol.c
+If the index pulse received flag was set, it handles the index pulse interrupt by increasing the index pulse count and calculating the spindle speed for the real time report. If the GRBL configuration is set to report the synchronization status, it signals report.c to report the synchronization status. If the GRBL configuration is set for just one synchronization pulse, it signals (itself) that a synchronization pulse was received.  
+If the synchronization pulse received flag was set, it handles the synchronization pulse by increasing the synchronization pulse count. If a G33 command is active, it sets a flag to signal planner.c to synchronize the feedrate.
 ## system.c
+Handles the probe pin interrupt. When a probe pin interrupt is detected **and **the number of synchronization pulses is larger than 1, a flag is set to signal protocol.c that a synchronization pulse was detected.
 ## gcode.c
 G33 is added to the supported gcodes. G33 is treated like G1 except for addition error checking
 ## report.c
@@ -26,7 +29,7 @@ Defines are added for all 4 serial ports to use for grbl serial communication
 ## cpu.c
 Some defines are changed to allow setting the grbl serial communication port by a define in config.sys.
 ## limit.c
-Handles the receive of limit pins interrupt. When the number of synchronization pulses is larger than 0, interrupts on the Y limit are ignored and handled as index pulse during G33 motions. After receiving a y-axis limit pin interrupt, it  sets a flag to indicate protocol.c to handle the interrupt.
+Handles the receive of limit pins interrupt. When the number of synchronization pulses is larger than 0, interrupts on the Y limit are ignored and handled as index pulse during G33 motions. When an y-axis limit pin interrupt is receiver **and **the number of synchronization pulses is larger than 0, a flag is set to indicate protocol.c that a index pulse was detected.
 ## settings.c
 handles the loading and saving of GRBL configuration settings. The following settings are added:
 * number of synchronization pulse per revolution ($40)
