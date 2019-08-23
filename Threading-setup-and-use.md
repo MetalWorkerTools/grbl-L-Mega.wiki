@@ -1,6 +1,6 @@
 ## What you need:
 Threading needs a spindle index pulse to start at the same spindle position every threading pass. A magnet on the spindle and a magnetic sensor is basically all you need. Make a holder for the sensor and mount the sensor on the bed by using 3 magnets and you can start threading.   
-To compensate for spindle speed changes during a threading pass, you need synchronization pulses. Place the magnet for the **index **pulse in such way, that the index pulse lays between two synchronization pulses.  A second sensor and 4 magnets will do for synchronization pulses.  
+To compensate for spindle speed changes during a threading pass, you need synchronization pulses. Place the magnet for the **index **pulse in such way, that the index pulse lays between two synchronization pulses.  A second sensor and 4 magnets will do for synchronization pulses but you can start by unsing the index pulse as synchronization pulse.  
 ## Sensor:
 an inductive sensor like the NJK-5002C (5 Volt version) will do. If you are using limit switches, use the same type (NO or NC) sensor because the limit pin invert setting is for all limit pins.
 If there are not synchronization pulses, the index pulse will e used as synchronization pulse and the probe pin should not be used.
