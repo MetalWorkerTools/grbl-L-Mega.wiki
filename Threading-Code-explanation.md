@@ -26,7 +26,7 @@ Defines are added for all 4 serial ports to use for grbl serial communication
 ## cpu.c
 Some defines are changed to allow setting the grbl serial communication port by a define in config.sys.
 ## limit.c
-Handles the receive of limit pins interrupt. When the number of synchronization pulses is larger than 0, interrupts on the Y limit are ignored and handled as index pulse during G33 motions.
+Handles the receive of limit pins interrupt. When the number of synchronization pulses is larger than 0, interrupts on the Y limit are ignored and handled as index pulse during G33 motions. After receiving a y-axis limit pin interrupt, it  sets a flag to indicate protocol.c to handle the interrupt.
 ## settings.c
 handles the loading and saving of GRBL configuration settings. The following settings are added:
 * number of synchronization pulse per revolution ($40)
@@ -35,7 +35,6 @@ handles the loading and saving of GRBL configuration settings. The following set
 * report mask bit (3) for reporting the synchronization error as status message at each index pulse [|Se: x.xxx]
 ## timekeeper.c
 * initializes the 4 us timer tics timer
-* handles the timer interrupt
 * calculates the time passed (4 us tics) since the last timer reset
 ## threading.c
 * initializes the threading on program start
