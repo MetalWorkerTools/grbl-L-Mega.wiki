@@ -1,17 +1,15 @@
 ## What you need:
 Threading needs a spindle index pulse to start at the same spindle position every threading pass. A magnet on the spindle and a magnetic sensor is basically all you need. Make a holder for the sensor and mount the sensor on the bed by using 3 magnets and you can start threading.   
-Optionally, to compensate for spindle speed changes during a threading pass, you need synchronization pulses. Place the magnet for the **index **pulse in such way, that the index pulse lays between two synchronization pulses. A second sensor and 4 magnets will do for synchronization pulses.  
-If there are no synchronization pulses, the index pulse will also be used as synchronization pulse and the probe pin should not be used.  
-## Sensor:
-an inductive sensor like the NJK-5002C (5 Volt version) will do. If you are using limit switches, use the same type (NO or NC) sensor because the _limit pin invert setting_ is for all limit pins.
-
+Optionally, to compensate for spindle speed changes during a threading pass, you need synchronization pulses. A second sensor and 4 magnets will do for synchronization pulses.
 ## Magnet:
-Use small 4..6 mm Neodym magnets. It is important that they are equally strong, so use magnets out of one batch. Position the magnets as accurately as possible.  
+Use small 4..6 mm Neodym magnets. It is important that they are equally strong, so use magnets out of one batch. Position the magnets as accurately as possible.  Place the magnet for the **index **pulse in such way, that the index pulse lays between two synchronization pulses.  
+## Sensor:
+An inductive sensor like the NJK-5002C (5 Volt version) will do. If you are using limit switches, use the same type (NO or NC) sensor because the _limit pin invert setting_ is for all limit pins.
 ## Connecting the sensors:
 * Connect the index pulse to the Y-limit pin.
 * Connect the synchronization pulse to the Probe pin.  
 
-If there are no synchronization pulses, the index pulse is used to synchronize   
+If there are no synchronization pulses, the index pulse is also used as synchronization pulse. In that case, the probe pin should not be used.   
 ## Configuring GRBL-L for spindle synchronization
 * Set the number of synchronization pulses (set $40)
 * Enable hardware limits (set $21 to 1)
@@ -40,17 +38,18 @@ There are 4 (3 new) error messages related to threading G33:
 ## Limitations:
 * You cant start threading at the tip of the workpiece. The Z-axis needs time to accelerate. Depending on your settings, it may take 2 to 8 synchronization pulses to start.
 * Don't change the spindle speed **during** a threading pass.
-* Don't stop during a threading pass, but after the pass is done, you may stop and turn the spindle in any direction
-* Run at least at 0.1 RPM
+* Don't stop during a threading pass, but after the threading pass is done, you may stop and turn the spindle in any direction.
+* Run at least at 0.1 RPM.
 * Don't use high resolution encoders for synchronization because the Arduino Uno and Mega processors don't have enough processing power. The higher the encoder resolution, the slower the spindle has to run. In practice, I think the limit will be 8 pulses per revolution.
-* There is a limit on the spindle speed you can run. The actual limit depends on the number of sync pulses per revolution, 
-spindle speed drop during threading, max feed rate(s) Z (X), max acceleration(s) Z (X), Pitch size, etc.  
+* There is a limit on the maximum spindle speed you can run. The actual limit depends on the number of sync pulses per revolution, spindle speed drop during threading, max feed rate(s) Z (X), max acceleration(s) Z (X), Pitch size, etc.  
 ## Threading accuracy:
-The threading accuracy is reported as push message and in the real time status report depending on settings. Monitor the threading accuracy to see how your lathe threading setup is doing.
+The threading accuracy is reported as push message **and **in the real time status report, depending on setting $10. Monitor the threading accuracy to see how your lathe threading setup is doing. Beware, at the threading start and end, the synchronization error will be higher due to the acceleration and deceleration of the carriage. 
+To decrease the synchronization error:
 * Setup your spindle pulleys / gears for the highest torque.
 * Run the spindle at low speeds.
 * Take shallow cuts.
 * Use sharp cutting tools.  
+
 If all is working well, find the limits of your setup and make a note of the threading conditions, material and workpiece diameter for future use.
  
 
