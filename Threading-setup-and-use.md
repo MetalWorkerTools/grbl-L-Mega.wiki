@@ -1,6 +1,6 @@
 ## What you need:
 Threading needs a spindle index pulse to start at the same spindle position every threading pass. A magnet on the spindle and a magnetic sensor is basically all you need. Make a holder for the sensor and mount the sensor on the bed by using 3 magnets and you can start threading.   
-Optionally, to compensate for spindle speed changes during a threading pass, you need synchronization pulses. A second sensor and 4 magnets will do for synchronization pulses.
+Optionally, to compensate better for spindle speed changes during a threading pass, you need synchronization pulses. A second sensor and 4 magnets will do for synchronization pulses.
 ## Magnet:
 Use small 4..6 mm Neodym magnets. It is important that they are equally strong, so use magnets out of one batch. Position the magnets as accurately as possible.  Place the magnet for the **index **pulse in such way, that the index pulse lays between two synchronization pulses.  
 ## Sensor:
