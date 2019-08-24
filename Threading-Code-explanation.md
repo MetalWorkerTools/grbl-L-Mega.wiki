@@ -1,16 +1,19 @@
 # **This page is under construction**
-# Gcode interpeter
+# interrupts used  
+The threading (G33) code makes use of the existing Y-limit and Probe pin and so uses pcint2 and pcint4 interrupts.   
+# memory used
+To reduce the extra ram memory as much as possible, variables that logically should be placed in the planner block, are defined globally. The threading code uses about 2200 bytes of extra program memory and 81 bytes of extra ram memory. By reducing the planner block buffer from 36 to 34 blocks, this version uses 29 bytes less ram memory.  
+# spindle synchronization
+# Index pulse interrupt processing
+# Synchronization pulse interrupt processing
+# Timer
+The timer is a 16 bit timer running at 4 u seconds per timer tic. The overflows are counted and together they form a 32 bit counter 4us. Gcode interpeter
 # Error checks
 # Measuring spindle speed
 # Calculating the target position
 # Calculating the synchronization error
 # Calculating the (new) feed rate
-# interrupts used
-# spindle synchronization
-# Index pulse processing
-# Synchronization pulse processing
-# Timer
-The timer is a 16 bit timer running at 4 u seconds per timer tic. The overflows are counted and together they form a 32 bit counter 4us counter.
+
 # Code changes
 ## planner.c
 If a G33 block is active and a flag is set to synchronize the feedrate, it calculates the position the tool should be and the position the tool really is as synchronization error. It then calculates and sets the feed rate needed to be at the right position at the next synchronization pulse an sets. This way, errors are not accumulated.
