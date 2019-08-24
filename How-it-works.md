@@ -14,7 +14,7 @@ To compensate for spindle speed changes, **at every synchronization pulse**:
 
 If there are no synchronization pulses, the index pulse is used to synchronize.  
 
-The synchronization status (synchronization error) can be reported as a push message ([Se x.xxx]) or at the next real time status update (|Se:x.xxx), depending on the $10 report options set.
+The synchronization status (synchronization error) can be reported as a feedback message ([Se x.xxx]) or at the next real time status update (|Se:x.xxx), depending on the $10 report options set.
  
 
  
