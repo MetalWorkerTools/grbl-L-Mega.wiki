@@ -35,6 +35,16 @@ There are 4 (3 new) error messages related to threading G33:
 * 19 No synchronization pulse detected in the last 6 seconds.
 * 39 Invalid GCode when G33 is sent but the number of synchronization pulses is set to 0 ($40=0).
 * 40 Invalid GCode when G33 is sent but hardware limits are not enabled ($21=0)
+## Real time status:
+The G33 synchronization error is added to the realtime status at every index pulse when bit 2 in GRBL setting $10 is set.  
+<Run|MPos:-2.380,0.000,-11.892|Bf:32,235|FS:25,30|**Se:0.043**>  
+## Feedback message:
+During G33 moves, the synchronization error is output as feedback message at every index pulse when bit 3 in GRBL setting $10 is set.  
+[**Se:-0.012**]  
+## Build information:
+Build option **X1** is added to the build information so GUI's can check ($I) if G33 is supported.  
+[VER:1.1g.20190816.Mega:]  
+[OPT:VNM+**X1**HS,33,255]
 ## Limitations:
 * You can't start threading at the tip of the workpiece. The Z-axis needs time to accelerate. Depending on your settings, it may take 2 to 8 synchronization pulses to start. Set the start position so that the Z-axis is at the requested speed when threading starts.
 * Don't change the spindle speed **during** a threading pass.
