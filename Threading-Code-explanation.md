@@ -1,6 +1,29 @@
 # **This page is under construction**
-# interrupts used  
-The threading (G33) code makes use of the existing Y-limit and Probe pin and so uses pcint2 and pcint4 interrupts.   
+
+## Index pulse processing:
+Index pulses are connected to the Y-limit pin and processed by PCINT0. On the receive of an index pulse, a flag is set for protocol.protocol_exec_rt_system() to actually process the index pulse.
+## Synchronization pulse processing:
+Synchronization pulses are connected to the probe pin and processed by PCINT2 **if (settings.sync_pulses_per_revolution>1)**. On the receive of an synchronization pulse, a flag is set for protocol.protocol_exec_rt_system() to process the synchronization pulse.
+## G33 Gcode line processing:
+When a G33 Gcode line is processed by the Gcode parser:
+* Waits until the planner buffer is empty. All movements will stop.
+* Resets the index pulse counter, synchronization counter and timer.
+* Wait until 3 index pulses are received. If the time between any of the 3 index pulses exceeds 6 seconds, error 18 is reported and the line is ignored. During this wait, protocol.protocol_exec_rt_system() is called so GRBL keeps responding;
+* Calculates the initial feed rate. 
+* Wait for a maximum of 6 seconds for the next synchronization pulse. On a timeout, error 19 is reported. During this wait, protocol.protocol_exec_rt_system() is called so GRBL keeps responding;
+* Adds the G33 line to the planner buffer. Because the planner buffer is empty, this G33 line will be executed immediately. When a G33 planner block is active, the grbl serial buffer will not be processed except for real time commands like Abort and real time status requests. This reduces the time to recalculate the feed rates during the receive of spindle synchronization pulse.  
+#Program flow
+protocol.protocol_exec_rt_system() is the grbl real time processing engine. It takes care of handling all tasks signaled by flags that are set as response to received interrupts.
+Protocol.protocol_main_loop() is the grbl main loop. **If spindle synchronization is not active**, it repeatedly calls:
+* serial.serial_read() to process serial commands in the grbl serial buffer (this is not the usart serial buffer)
+* protocol_execute_realtime() wich calls protocol.protocol_exec_rt_system() to do all kinds of real time tasks like processing gcodes lines.
+* reports status messages.
+
+
+ 
+
+
+
 # memory used
 To reduce the extra ram memory as much as possible, variables that logically should be placed in the planner block, are defined globally. The threading code uses about 2200 bytes of extra program memory and 81 bytes of extra ram memory. By reducing the planner block buffer from 36 to 34 blocks, this version uses 29 bytes less ram memory.  
 # spindle synchronization
