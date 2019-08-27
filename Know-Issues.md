@@ -1,5 +1,5 @@
-# Error error: lto-wrapper failed during compilation
-This is a known GCC compiler issue in some arduino boards versions like "Arduino AVR boards version 1.6.23"
+# Error error: lto-wrapper failed during verify or upload
+This is a known GCC compiler issue in some Arduino boards versions like "Arduino AVR boards version 1.6.23"
 Downgrading the boards version to 1.6.22 will solve the problem.
 - Select Tools|Board|Boards Manager from the menu
 - select Arduino AVR boards Built-in by Arduino
