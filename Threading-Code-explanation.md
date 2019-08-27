@@ -1,8 +1,8 @@
 # **This page is under construction**
 
-## Index pulse processing:
+## Index pulse detecting:
 Index pulses are connected to the Y-limit pin and processed by PCINT0. On the receive of an index pulse, a flag is set for protocol.protocol_exec_rt_system() to process the index pulse.
-## Synchronization pulse processing:
+## Synchronization pulse detecting:
 Synchronization pulses are connected to the probe pin and processed by PCINT2. On the receive of a synchronization pulse, **if (_settings.sync_pulses_per_revolution>1_)**, a flag is set for _protocol.protocol_exec_rt_system()_ to process the synchronization pulse.
 ## G33 Gcode line processing:
 When a G33 Gcode line is processed by the Gcode parser:
