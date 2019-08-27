@@ -20,13 +20,13 @@ To eliminate the synchronization error, the feed rate has to be set (b_lock->pro
 Now the planner block is updated, the actual feed rate is set by calling _planner.plan_update_velocity_profile_parameters()_ followed by _planner.plan_cycle_reinitialize()_.
 By calculating the synchronization error at every synchronization pulse and compensate for it, errors are not accumulated and even long threads will be accurate!  
 ## Program flow
-protocol.protocol_exec_rt_system() is the grbl real time processing engine. It takes care of handling tasks signaled by flags that are set as response to received interrupts and serial data. 
+protocol.protocol_exec_rt_system() is the grbl real time processing engine. It takes care of handling tasks signaled by flags that are set as response to received interrupts and serial data.  
 When a _process index pulse flag_ is set and (_settings.sync_pulses_per_revolution>0_), _threading_index_pulse_count_ is increased, the time passed since the previous index pulse is calculated and the actual spindle speed is calculated. If a G33 planner block is active, a flag is set for report.report() to report the spindle speed and synchronization error. If (settings.sync_pulses_per_revolution==1) the receive of a synchronization pulse is simulated by setting _process synchronization pulse flag_.  
 When a process synchronization pulse flag is set, _threading_synchronization_pulse_count_ is increased and the time passed since the previous synchronization pulse is calculated. If a G33 planner block is active, a new feed rate is calculated and the planner is updated to set the new feed rate.  
 # memory used
 To reduce the extra ram memory as much as possible, variables that logically should be placed in the planner block, are defined globally. The threading code uses about 2200 bytes of extra program memory and 81 bytes of extra ram memory. By reducing the planner block buffer from 36 to 34 blocks, this version uses 29 bytes less ram memory.  
 # Timer
-The timer is a 16 bit timer running at 4 u seconds per timer tic. The overflows are counted and together they form a 32 bit counter 4us.
+The timer is a 16 bit timer running at 4 u seconds per timer tic. The overflows are counted and together they form a 32 bit 4us timer tic counter. To reduce code size and memory used, the timer is reset at every G33 Gcode line. This results in a (high) glitch in the reported spindle speed.  
 # Code changes
 ## planner.c
 ## protocol.c
