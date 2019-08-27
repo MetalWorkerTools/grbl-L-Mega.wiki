@@ -3,18 +3,23 @@
 ## Index pulse processing:
 Index pulses are connected to the Y-limit pin and processed by PCINT0. On the receive of an index pulse, a flag is set for protocol.protocol_exec_rt_system() to process the index pulse.
 ## Synchronization pulse processing:
-Synchronization pulses are connected to the probe pin and processed by PCINT2. On the receive of an synchronization pulse, **if (settings.sync_pulses_per_revolution>1)**, a flag is set for protocol.protocol_exec_rt_system() to process the synchronization pulse.
+Synchronization pulses are connected to the probe pin and processed by PCINT2. On the receive of a synchronization pulse, **if (_settings.sync_pulses_per_revolution>1_)**, a flag is set for _protocol.protocol_exec_rt_system()_ to process the synchronization pulse.
 ## G33 Gcode line processing:
 When a G33 Gcode line is processed by the Gcode parser:
 * Waits until the planner buffer is empty. All movements will stop.
-* Resets the index pulse counter, synchronization counter and timer.
-* Wait until 3 index pulses are received. If the time between any of the 3 index pulses exceeds 6 seconds, error 18 is reported and the line is ignored. During this wait, protocol.protocol_exec_rt_system() is called so GRBL keeps responding;
-* Calculates the initial feed rate. 
-* Wait for a maximum of 6 seconds for the next synchronization pulse. On a timeout, error 19 is reported. During this wait, protocol.protocol_exec_rt_system() is called so GRBL keeps responding;
-* Adds the G33 line to the planner buffer. Because the planner buffer is empty, this G33 line will be executed immediately. When a G33 planner block is active, the grbl serial buffer will not be processed except for real time commands like Abort and real time status requests. This reduces the time to recalculate the feed rates during the receive of spindle synchronization pulse.  
-#Program flow
+* Resets the index pulse counter, synchronization pulse counter and timer.
+* Waits until 3 index pulses are received. If the time between any of the 3 index pulses exceeds 6 seconds, error 18 is reported and the Gcode line is ignored. During this wait, _protocol.protocol_exec_rt_system()_ is called so GRBL keeps responding.
+* Calculates the initial feed rate based on the time passed between the last 2 index pulses. 
+* Waits for a maximum of 6 seconds for the next synchronization pulse. On a timeout, error 19 is reported. During this wait, _protocol.protocol_exec_rt_system()_ is called so GRBL keeps responding.
+* Adds the G33 line to the planner buffer. Because the planner buffer is empty, this G33 line will be executed immediately. When a G33 planner block is active, the grbl serial buffer will not be processed except for real time commands like Abort and real time status requests. This reduces the time to recalculate the feed rates during the receive of spindle synchronization pulses.  
+## Keeping synchronized
+For every synchronization pulse the tool has to move the distance as specified in the G33 K parameter divided by the number of synchronization pulses per rotation(_threading_mm_per_synchronization_pulse_). For each planner block, the planner keeps track of the remaining distance to be executed (_block->millimeters_). When the planner block is initialized, this value is used as the reference for calculating the actual tool move (_threading_millimeters_target_). At every synchronization pulse _threading_millimeters_target_ is decreased by _threading_mm_per_synchronization_pulse_ and is the remaining distance that had to be reached. The difference between _threading_millimeters_target_ and _block->millimeters_ is the synchronization error (_synchronization_millimeters_error_). 
+At every synchronization pulse, the time passed since the last synchronization pulse is calculated (_threading_index_timer_tics_passed_) and this value represents the spindle speed.
+The feed rate has to be set (block->programmed_rate) so that at the next synchronization pulse, the distance traveled equals _threading_mm_per_synchronization_pulse_ + _synchronization_millimeters_error_. The next synchronization pulse is expected in _threading_index_timer_tics_passed_ time.  The feed rate is calculated and set to block->programmed_rate.
+Now 
+## Program flow
 protocol.protocol_exec_rt_system() is the grbl real time processing engine. It takes care of handling tasks signaled by flags that are set as response to received interrupts and serial data. 
-When a process index pulse flag is set and (settings.sync_pulses_per_revolution>0), the index pulse count is increased, the time passed since the previous index pulse is calculated and from that the actual spindle speed is calculated. If spindle synchronization is active, a flag is set for report.report() to report the spindle speed. If (settings.sync_pulses_per_revolution==1) the receive of a synchronization pulse is simulated by setting a process synchronization pulse flag.  
+When a process index pulse flag is set and (settings.sync_pulses_per_revolution>0), the index pulse count is increased, the time passed since the previous index pulse is calculated and from that, the actual spindle speed is calculated. If spindle synchronization is active, a flag is set for report.report() to report the spindle speed. If (settings.sync_pulses_per_revolution==1) the receive of a synchronization pulse is simulated by setting a process synchronization pulse flag.  
 When a process synchronization pulse flag is set,
 
 Protocol.protocol_main_loop() is the grbl main loop. **If spindle synchronization is not active**, it repeatedly calls:
