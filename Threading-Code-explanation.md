@@ -1,5 +1,3 @@
-# **This page is under construction**
-
 ## Index pulse detecting:
 Index pulses are connected to the Y-limit pin and processed by PCINT0. On the receive of an index pulse, a flag is set for protocol.protocol_exec_rt_system() to process the index pulse.
 ## Synchronization pulse detecting:
@@ -26,7 +24,8 @@ When a process synchronization pulse flag is set, _threading_synchronization_pul
 # memory used
 To reduce the extra ram memory as much as possible, variables that logically should be placed in the planner block, are defined globally. The threading code uses about 2200 bytes of extra program memory and 81 bytes of extra ram memory. By reducing the planner block buffer from 36 to 34 blocks, this version uses 29 bytes less ram memory.  
 # Timer
-The timer is a 16 bit timer running at 4 u seconds per timer tic. The overflows are counted and together they form a 32 bit 4us timer tic counter. To reduce code size and memory used, the timer is reset at every G33 Gcode line. This results in a (high) glitch in the reported spindle speed when the controller starts waiting for the 3 index pulses.  
+The timer is a 16 bit timer running at 4 u seconds per timer tic. The overflows are counted and together they form a 32 bit 4us timer tic counter.
+To reduce code size and memory used, the timer is reset at every G33 Gcode line. This results in a (high) glitch in the reported spindle speed when the controller starts waiting for the 3 index pulses, but has no influence on the threading accuracy.  
 # Code changes
 ## build_option_codes_en_US.csv
 ## error_codes_en_US.csv
