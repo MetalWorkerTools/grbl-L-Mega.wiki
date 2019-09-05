@@ -49,7 +49,7 @@ Build option **X1** is added to the build information so GUI's can check ($I) if
 * You can't start threading at the tip of the workpiece. The Z-axis needs time to accelerate. Depending on your settings, it may take 2 to 8 synchronization pulses to start. Set the start position so that the Z-axis is at the requested speed when threading starts.
 * Don't change the spindle speed **during** a threading pass.
 * Don't stop **during** a threading pass. After the threading pass is done, you may stop and turn the spindle in any direction.
-* Run at least at 0.1 RPM.
+* Run at least at 10 RPM.
 * Don't use high resolution encoders for synchronization because the Arduino Uno and Mega processors don't have enough processing power. The higher the encoder resolution, the slower the spindle has to run. In practice, I think the limit will be 8 pulses per revolution.
 * There is a limit on the maximum spindle speed you can run. The actual limit depends on the number of sync pulses per revolution, spindle speed drop during threading, max feed rate(s) Z (X), max acceleration(s) Z (X), Pitch size, etc.  
 ## Threading accuracy:
