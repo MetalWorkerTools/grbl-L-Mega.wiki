@@ -1,4 +1,4 @@
-The GRBL-L version for running on an Arduino 
+The GRBL-L version for running on an Arduino Uno
 [grbl-L](https://github.com/HuubBuis/grbl-L)
 ***
 Documentation of my mini lathe 100 $ CNC conversion and modifications  
