@@ -1,6 +1,7 @@
 ## [**Home**](https://github.com/HuubBuis/grbl-L-Mega/wiki)
 ## [**How it works**](https://github.com/HuubBuis/grbl-L-Mega/wiki/How-it-works)
 ## [**Threading setup and use**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading-setup-and-use)
+## [**RAMPS setup**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading-setup-RAMPS)
 ## [**Known issues**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Know-Issues)
 ## [**Changed Compiler Options**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Changed-Compiler-options)
 ## [**Threading Code explanation**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading-Code-explanation)
