@@ -14,5 +14,5 @@ My software to use GRBL for a rotary table
 [CNCR](https://www.microsoft.com/store/apps/9N7HPG47XK0G)
 ***
 My software for calculating shim thicknes for lathe offset turning  
-[CNCR](https://www.microsoft.com/store/apps/9NS35RLB63VH)
+[Lathe Offcenter Calculator](https://www.microsoft.com/store/apps/9NS35RLB63VH)
 ***
