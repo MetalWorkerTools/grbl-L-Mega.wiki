@@ -6,8 +6,9 @@ The connection of the spindle index and synchronization pulse are different:
 1. The spindle synchronization pulse should be connected to INT1, PIN SDA
 
 ***
+Use the GRBL-L-Mega Ramps branch or change the compiler options your selves. 
 
-## Change compiler configuration:
+## Change compiler options:
 You need to select the RAMPS board in the config.h file located in the GRBL directory.
 
 ### Disable the following 2 lines by placing a double slash at the beginning
