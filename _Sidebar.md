@@ -1,5 +1,5 @@
 ## [**Home**](https://github.com/HuubBuis/grbl-L-Mega/wiki)
-## [**How it works**](https://github.com/HuubBuis/grbl-L-Mega/wiki/How-it-works)
+## [**Threading how it works**](https://github.com/HuubBuis/grbl-L-Mega/wiki/How-it-works)
 ## [**Threading setup and use**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading-setup-and-use)
 ## [**RAMPS setup**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading-setup-RAMPS)
 ## [**Known issues**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Know-Issues)
