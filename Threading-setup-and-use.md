@@ -14,7 +14,7 @@ Use small 4..6 mm Neodym magnets. It is important that they are equally strong, 
 An inductive sensor like the NJK-5002C (5 Volt version) will do. If you are using limit switches, use the same type (NO or NC) sensor because the _limit pin invert setting_ is for all limit pins.
 ## Connecting the sensors:
 * Connect the index pulse to the Y-limit pin.
-* Connect the synchronization pulse to the Probe pin.  
+* Connect the synchronization pulse to the Probe pin. **If you are using an Arduino Uno shield without Probe pin, use the SCL pin instead**.
 
 If there are no synchronization pulses, the index pulse is also used as synchronization pulse. In that case, the probe pin should not be used.   
 ## Configuring GRBL-L for spindle synchronization
