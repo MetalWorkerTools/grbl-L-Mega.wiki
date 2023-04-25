@@ -7,4 +7,5 @@
 [**Changed Compiler Options**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Changed-Compiler-options)  
 [**Threading Code explanation**](https://github.com/HuubBuis/grbl-L-Mega/wiki/Threading-Code-explanation)  
 [**Threading Development**](https://github.com/MetalWorkerTools/grbl-L-Mega/wiki/Threading-Development)  
+[**My Lathe CNC conversion**](https://github.com/MetalWorkerTools/CNCL/wiki/My-Lathe)  
 [**Useful Links**](https://github.com/HuubBuis/grbl-L-Mega/wiki/UsefulLinks)   
