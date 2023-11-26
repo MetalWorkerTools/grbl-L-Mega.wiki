@@ -2,7 +2,7 @@ The GRBL-L version for running on an Arduino Uno
 [grbl-L](https://github.com/HuubBuis/grbl-L)
 ***
 Documentation of my mini lathe 100 $ CNC conversion and modifications  
-[Mini lathe CNC conversion](https://github.com/MetalWorkerTools/CNCL/wiki/My-Lathe)
+[Mini lathe CNC conversion](https://github.com/MetalWorkerTools/CNCL/wiki/My-Lathe-modifications)
 ***
 Connecting GRBL using Bluetooth or WiFi  
 [Bluetooth or WiFi Connection](https://github.com/MetalWorkerTools/CNCL/wiki/Grbl-connections)
