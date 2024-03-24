@@ -36,8 +36,8 @@ Threading can be done by sending a G33 code to the GRBL-L controller. The target
 G0 X1 Z0 ; go to start position  
 G0 X-0.5 ; go to cutting depth, clear of workpiece  
 G90 G33 Z-5 K1 ;  Threading pass at a pitch of 1 unit per revolution  
-G0X1 ; retract at end of move  
-Z0 ; end of pass 
+G0 X1 ; retract at end of move  
+G0 Z0 ; end of pass 
 ## Error messages:
 There are 4 (3 new) error messages related to threading G33:
 * 18 No index pulse detected in the last 6 seconds.
