@@ -15,7 +15,7 @@ Use small 4..6 mm Neodym magnets. It is important that they are equally strong, 
 An inductive sensor like the NJK-5002C (5 Volt version) will do. If you are using limit switches, use the same type (NO or NC) sensor because the _limit pin invert setting_ is for all limit pins.
 ## Connecting the sensors:
 * Connect the index pulse to the Y-limit pin.
-* Connect the synchronization pulse to the Probe pin. **If you are using an Arduino Uno shield without Probe pin, use the SCL pin instead**.  
+* Connect the synchronization pulse to the A4 pin (Uno) or A14 (Mega). **If you are using an Arduino Uno shield without Probe pin, use the SCL pin instead** and use release V1.2 (Uno) or 
 * Here you find the layout of the [Arduino Mega](https://github.com/gnea/grbl-Mega/wiki/Connecting-Grbl-Mega) and [Arduino Uno](https://github.com/gnea/grbl/wiki/Connecting-Grbl) boards and the connections for a [RAMPS](https://github.com/MetalWorkerTools/grbl-L-Mega/wiki/Threading-setup-RAMPS) shield.  
 
 If there are no synchronization pulses, the index pulse is also used as synchronization pulse. In that case, the probe pin should not be used.   
