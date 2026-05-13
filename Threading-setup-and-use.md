@@ -16,10 +16,10 @@ An inductive sensor like the NJK-5002C (5 Volt version) will do. If you are usin
 ## Connecting the sensors:
 * Connect the index pulse to the Y-limit pin.
 * Connect the synchronization pulse to the A4 pin (Uno) or A14 (Mega). **If you are using an Arduino Uno shield without Probe pin, use the SCL pin instead** and use release V1.2  
-* Here you find the layout of the [Arduino Mega](https://github.com/gnea/grbl-Mega/wiki/Connecting-Grbl-Mega) and [Arduino Uno](https://github.com/MetalWorkerTools/grbl-L/blob/master/doc/Grbl-L-Uno.png) boards and the connections for a [RAMPS](https://github.com/MetalWorkerTools/grbl-L-Mega/wiki/Threading-setup-RAMPS) shield.  
-![Arduino Mega](url)
-
-If there are no synchronization pulses, the index pulse is also used as synchronization pulse. In that case, the probe pin should not be used.   
+* Here you find the layout of the [Arduino Mega](https://github.com/MetalWorkerTools/grbl-L-Mega/blob/edge/doc/GRBL-L-Mega.png) and [Arduino Uno](https://github.com/MetalWorkerTools/grbl-L/blob/master/doc/Grbl-L-Uno.png) boards and the connections for a [RAMPS](https://github.com/MetalWorkerTools/grbl-L-Mega/wiki/Threading-setup-RAMPS) shield.  
+![alt](https://github.com/MetalWorkerTools/grbl-L/blob/master/doc/Grbl-L-Uno.png)
+![alt](https://github.com/MetalWorkerTools/grbl-L-Mega/blob/edge/doc/GRBL-L-Mega.png)
+If there are no synchronization pulses, the index pulse is also used as synchronization pulse.   
 ## Configuring GRBL-L(-Mega) for spindle synchronization
 * Set the number of synchronization pulses (set $40)
 * Enable hardware limits (set $21 to 1)
